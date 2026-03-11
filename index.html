@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La genialidad de Misael</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crema: #f5f0e8;
+      --crema-oscuro: #e8e0d4;
+      --dorado: #b8860b;
+      --dorado-suave: #c9a227;
+      --madera: #2c1810;
+      --madera-clara: #3d2618;
+      --vino: #4a2c2a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      min-height: 100vh;
+      background: var(--madera);
+      color: var(--crema);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    header {
+      text-align: center;
+      border-bottom: 1px solid var(--dorado);
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.25rem;
+      font-weight: 600;
+      color: var(--crema);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--crema-oscuro);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+    }
+
+    .hero-card {
+      background: var(--vino);
+      border: 1px solid rgba(184, 134, 11, 0.4);
+      padding: 1.75rem 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-card p {
+      font-size: 1rem;
+      color: var(--crema);
+      font-style: italic;
+    }
+
+    .traits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 2rem 0;
+      justify-content: center;
+    }
+
+    .trait {
+      padding: 0.6rem 1.25rem;
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--crema);
+      border: 1px solid var(--dorado);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .trait:hover {
+      background: var(--dorado);
+      color: var(--madera);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--dorado-suave);
+      margin: 2rem 0 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    .section-text {
+      font-size: 0.95rem;
+      color: var(--crema-oscuro);
+      margin-bottom: 0.5rem;
+    }
+
+    .steps {
+      margin: 0.75rem 0 1.5rem;
+      padding-left: 1.5rem;
+    }
+
+    .steps li {
+      margin-bottom: 0.35rem;
+      color: var(--crema-oscuro);
+      font-size: 0.95rem;
+    }
+
+    .quote {
+      font-style: italic;
+      padding: 1.5rem 1.5rem 1.5rem 2rem;
+      margin: 2rem 0;
+      border-left: 3px solid var(--dorado);
+      background: rgba(184, 134, 11, 0.08);
+      color: var(--crema-oscuro);
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: var(--crema-oscuro);
+      text-align: center;
+    }
+
+    /* Game overlay */
+    .game-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .game-overlay.visible {
+      display: flex;
+    }
+
+    .game-box {
+      background: var(--madera-clara);
+      border: 1px solid var(--dorado);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .game-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--dorado-suave);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.1em;
+    }
+
+    .game-box canvas {
+      display: block;
+      background: #0a0a0a;
+      margin: 0 auto;
+    }
+
+    .game-close {
+      margin-top: 0.75rem;
+      padding: 0.4rem 1rem;
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.8rem;
+      background: transparent;
+      color: var(--crema);
+      border: 1px solid var(--dorado);
+      cursor: pointer;
+      letter-spacing: 0.05em;
+    }
+
+    .game-close:hover {
+      background: var(--dorado);
+      color: var(--madera);
+    }
+
+    .game-instruction {
+      font-size: 0.75rem;
+      color: var(--crema-oscuro);
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>La genialidad de Misael</h1>
+      <p class="subtitle">Un tributo a su brillantez</p>
+    </header>
+
+    <div class="hero-card">
+      <p>Misael destaca por su creatividad, su ingenio y su capacidad para inspirar. Su genialidad es dedicación, curiosidad y una forma única de ver el mundo.</p>
+    </div>
+
+    <div class="traits">
+      <button type="button" class="trait" data-game="snake">Creativo</button>
+      <button type="button" class="trait" data-game="invaders">Inteligente</button>
+      <span class="trait" style="cursor:default">Único</span>
+      <span class="trait" style="cursor:default">Inspirador</span>
+      <span class="trait" style="cursor:default">Brillante</span>
+      <span class="trait" style="cursor:default">Innovador</span>
+      <span class="trait" style="cursor:default">Genial</span>
+      <span class="trait" style="cursor:default">Extraordinario</span>
+    </div>
+
+    <h2 class="section-title">Mejora continua en Guándote</h2>
+    <p class="section-text">La genialidad de Misael también vive en la mejora continua. Guándote es el espacio donde las ideas se afinan, los planes se actualizan y cada objetivo se convierte en una versión mejor de sí mismo.</p>
+    <p class="section-text">Aquí no solo se sueña: se mide, se ajusta y se vuelve a intentar.</p>
+
+    <h2 class="section-title">Cómo cargar tus objetivos</h2>
+    <p class="section-text">Antes de entrar al sistema, asegúrate de tener listos tus objetivos y haberlos validado con tu líder inmediato:</p>
+    <ul class="steps">
+      <li>Objetivos redactados de forma clara.</li>
+      <li>Indicador (KPI) medible.</li>
+      <li>Meta numérica definida.</li>
+      <li>Ponderación asignada, sumando en total 100%.</li>
+    </ul>
+    <p class="section-text">Después, en el sistema: entra a <strong>Objetivos</strong>, elige el plan del ciclo actual, <strong>Crear objetivo</strong> → <strong>Crear desde cero</strong>, completa los campos (nombre, descripción, meta, fechas, ponderación, etc.) y guarda con estado <strong>En proceso</strong>. Luego envía a tu líder desde <strong>Evaluación de Desempeño</strong>.</p>
+
+    <blockquote class="quote">"La genialidad de Misael ilumina cada proyecto y cada idea. Gracias por ser quien eres."</blockquote>
+
+    <footer>Hecho con respeto para celebrar a Misael</footer>
+  </div>
+
+  <!-- Snake game overlay -->
+  <div id="snake-overlay" class="game-overlay">
+    <div class="game-box">
+      <h3>Snake</h3>
+      <canvas id="snake-canvas" width="320" height="320"></canvas>
+      <p class="game-instruction">Flechas para mover. Evita paredes y tu cola.</p>
+      <button type="button" class="game-close" data-close="snake">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Space Invaders overlay -->
+  <div id="invaders-overlay" class="game-overlay">
+    <div class="game-box">
+      <h3>Space Invaders</h3>
+      <canvas id="invaders-canvas" width="400" height="360"></canvas>
+      <p class="game-instruction">Flechas: mover. Espacio: disparar.</p>
+      <button type="button" class="game-close" data-close="invaders">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var GRID = 16;
+      var canvas = document.getElementById('snake-canvas');
+      var ctx = canvas && canvas.getContext('2d');
+      var snake = [{ x: 8, y: 8 }];
+      var dir = { x: 1, y: 0 };
+      var food = { x: 12, y: 12 };
+      var score = 0;
+      var running = false;
+      var last = 0;
+      var nextDir = { x: 1, y: 0 };
+
+      function randCell() {
+        return { x: Math.floor(Math.random() * (canvas.width / GRID)), y: Math.floor(Math.random() * (canvas.height / GRID)) };
+      }
+
+      function drawSnake() {
+        if (!ctx) return;
+        var g = GRID;
+        ctx.fillStyle = '#2e7d32';
+        snake.forEach(function (s) {
+          ctx.fillRect(s.x * g, s.y * g, g - 1, g - 1);
+        });
+        ctx.fillStyle = '#ffeb3b';
+        ctx.fillRect(food.x * g, food.y * g, g - 1, g - 1);
+      }
+
+      function tick(t) {
+        if (!running || !canvas) return;
+        if (t - last < 120) {
+          requestAnimationFrame(tick);
+          return;
+        }
+        last = t;
+        dir = nextDir;
+        var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+        if (head.x < 0 || head.x >= canvas.width / GRID || head.y < 0 || head.y >= canvas.height / GRID) {
+          running = false;
+          return;
+        }
+        for (var i = 0; i < snake.length; i++) {
+          if (snake[i].x === head.x && snake[i].y === head.y) {
+            running = false;
+            return;
+          }
+        }
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+          score++;
+          food = randCell();
+          while (snake.some(function (s) { return s.x === food.x && s.y === food.y; })) food = randCell();
+        } else {
+          snake.pop();
+        }
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        drawSnake();
+        requestAnimationFrame(tick);
+      }
+
+      function startSnake() {
+        snake = [{ x: 8, y: 8 }];
+        dir = { x: 1, y: 0 };
+        nextDir = { x: 1, y: 0 };
+        food = { x: 12, y: 12 };
+        score = 0;
+        running = true;
+        last = 0;
+        if (ctx) {
+          ctx.fillStyle = '#000';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          drawSnake();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      document.querySelector('[data-game="snake"]').addEventListener('click', function () {
+        document.getElementById('snake-overlay').classList.add('visible');
+        startSnake();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!running) return;
+        if (e.key === 'ArrowUp' && dir.y === 0) nextDir = { x: 0, y: -1 };
+        if (e.key === 'ArrowDown' && dir.y === 0) nextDir = { x: 0, y: 1 };
+        if (e.key === 'ArrowLeft' && dir.x === 0) nextDir = { x: -1, y: 0 };
+        if (e.key === 'ArrowRight' && dir.x === 0) nextDir = { x: 1, y: 0 };
+      });
+
+      document.querySelector('[data-close="snake"]').addEventListener('click', function () {
+        running = false;
+        document.getElementById('snake-overlay').classList.remove('visible');
+      });
+    })();
+
+    (function () {
+      var canvas = document.getElementById('invaders-canvas');
+      var ctx = canvas && canvas.getContext('2d');
+      var player = { x: 180, y: 320, w: 24, h: 12 };
+      var bullets = [];
+      var invaders = [];
+      var invW = 28, invH = 18;
+      var invDir = 1;
+      var invDown = 0;
+      var lastMove = 0;
+      var lastBullet = 0;
+      var running = false;
+
+      function initInvaders() {
+        invaders = [];
+        for (var row = 0; row < 4; row++) {
+          for (var col = 0; col < 10; col++) {
+            invaders.push({
+              x: 40 + col * (invW + 8),
+              y: 30 + row * (invH + 6),
+              w: invW,
+              h: invH
+            });
+          }
+        }
+      }
+
+      function draw() {
+        if (!ctx) return;
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#4caf50';
+        ctx.fillRect(player.x, player.y, player.w, player.h);
+        ctx.fillStyle = '#fff';
+        bullets.forEach(function (b) {
+          ctx.fillRect(b.x, b.y, 4, 10);
+        });
+        ctx.fillStyle = '#e91e63';
+        invaders.forEach(function (inv) {
+          ctx.fillRect(inv.x, inv.y, inv.w, inv.h);
+        });
+      }
+
+      function loop(t) {
+        if (!running || !canvas) return;
+        if (t - lastMove > 120) {
+          lastMove = t;
+          var edge = false;
+          invaders.forEach(function (inv) {
+            if (invDir === 1 && inv.x + inv.w >= canvas.width - 10) edge = true;
+            if (invDir === -1 && inv.x <= 10) edge = true;
+          });
+          if (edge) {
+            invDir *= -1;
+            invDown += 20;
+          }
+          invaders.forEach(function (inv) {
+            inv.x += invDir * 6;
+            inv.y += invDown;
+          });
+          invDown = 0;
+        }
+        if (t - lastBullet > 200) {
+          lastBullet = t;
+          bullets = bullets.filter(function (b) {
+            b.y -= 12;
+            if (b.y < 0) return false;
+            for (var i = invaders.length - 1; i >= 0; i--) {
+              var inv = invaders[i];
+              if (b.x >= inv.x && b.x <= inv.x + inv.w && b.y >= inv.y && b.y <= inv.y + inv.h) {
+                invaders.splice(i, 1);
+                return false;
+              }
+            }
+            return true;
+          });
+        }
+        var lost = invaders.some(function (inv) { return inv.y + inv.h >= player.y; });
+        if (invaders.length === 0 || lost) {
+          running = false;
+        }
+        draw();
+        requestAnimationFrame(loop);
+      }
+
+      function startInvaders() {
+        initInvaders();
+        player.x = 180;
+        bullets = [];
+        invDir = 1;
+        invDown = 0;
+        lastMove = 0;
+        lastBullet = 0;
+        running = true;
+        draw();
+        requestAnimationFrame(loop);
+      }
+
+      document.querySelector('[data-game="invaders"]').addEventListener('click', function () {
+        document.getElementById('invaders-overlay').classList.add('visible');
+        startInvaders();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!document.getElementById('invaders-overlay').classList.contains('visible')) return;
+        if (e.key === 'ArrowLeft') player.x = Math.max(0, player.x - 20);
+        if (e.key === 'ArrowRight') player.x = Math.min(canvas.width - player.w, player.x + 20);
+        if (e.key === ' ' && running) {
+          e.preventDefault();
+          bullets.push({ x: player.x + player.w / 2 - 2, y: player.y });
+        }
+      });
+
+      document.querySelector('[data-close="invaders"]').addEventListener('click', function () {
+        running = false;
+        document.getElementById('invaders-overlay').classList.remove('visible');
+      });
+    })();
+  </script>
+</body>
+</html>
